@@ -1,0 +1,85 @@
+import javax.swing.*;
+import java.awt.*;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+public class PetSelector extends JFrame implements ActionListener {
+    private JRadioButton birdRadio, catRadio, dogRadio, rabbitRadio, pigRadio;
+    private ButtonGroup petGroup;
+    private JButton showButton;
+    
+    public PetSelector() {
+        setTitle("RadioButtonDemo");
+        setSize(300, 250);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+        setResizable(false);
+        setLayout(new BorderLayout());
+        
+                JPanel radioPanel = new JPanel();
+        radioPanel.setLayout(new GridLayout(5, 1));
+        radioPanel.setBorder(BorderFactory.createTitledBorder("Select your favorite pet:"));
+        
+        
+        birdRadio = new JRadioButton("Bird");
+        catRadio = new JRadioButton("Cat");
+        dogRadio = new JRadioButton("Dog");
+        rabbitRadio = new JRadioButton("Rabbit");
+        pigRadio = new JRadioButton("Pig");
+        
+               petGroup = new ButtonGroup();
+        petGroup.add(birdRadio);
+        petGroup.add(catRadio);
+        petGroup.add(dogRadio);
+        petGroup.add(rabbitRadio);
+        petGroup.add(pigRadio);
+        
+      
+        dogRadio.setSelected(true);
+        
+       
+        radioPanel.add(birdRadio);
+        radioPanel.add(catRadio);
+        radioPanel.add(dogRadio);
+        radioPanel.add(rabbitRadio);
+        radioPanel.add(pigRadio);
+        
+       
+        JPanel buttonPanel = new JPanel();
+        showButton = new JButton("Show Selection");
+        showButton.addActionListener(this);
+        buttonPanel.add(showButton);
+        
+        
+        add(radioPanel, BorderLayout.CENTER);
+        add(buttonPanel, BorderLayout.SOUTH);
+    }
+    
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == showButton) {
+            String selectedPet = "";
+            
+            if (birdRadio.isSelected()) {
+                selectedPet = "Bird";
+            } else if (catRadio.isSelected()) {
+                selectedPet = "Cat";
+            } else if (dogRadio.isSelected()) {
+                selectedPet = "Dog";
+            } else if (rabbitRadio.isSelected()) {
+                selectedPet = "Rabbit";
+            } else if (pigRadio.isSelected()) {
+                selectedPet = "Pig";
+            }
+            
+            JOptionPane.showMessageDialog(this, 
+                "You selected: " + selectedPet, 
+                "Pet Selection", 
+                JOptionPane.INFORMATION_MESSAGE);
+        }
+    }
+    
+    public static void main(String[] args) {
+        PetSelector petSelector = new PetSelector();
+        petSelector.setVisible(true);
+    }
+}
